@@ -355,14 +355,12 @@ def generate_readme_content(all_analysis_data):
 
 ## 📊 技術指標總結
 
-| 指標 | BTC | ETH | SOL | XRP |
-|------|-----|-----|-----|-----|"""
+| 指標 | BTC | ETH |
+|------|-----|-----|"""
 
     # 創建技術指標對比表
     btc_data = all_analysis_data.get('BTCUSDT', {})
     eth_data = all_analysis_data.get('ETHUSDT', {})
-    sol_data = all_analysis_data.get('SOLUSDT', {})
-    xrp_data = all_analysis_data.get('XRPUSDT', {})
 
     def get_indicator_status(analysis, indicator_key):
         if not analysis or 'technical_indicators_summary' not in analysis:
@@ -419,10 +417,8 @@ def generate_readme_content(all_analysis_data):
     for indicator in indicators_list:
         btc_status = get_indicator_status(btc_data, indicator)
         eth_status = get_indicator_status(eth_data, indicator)
-        sol_status = get_indicator_status(sol_data, indicator)
-        xrp_status = get_indicator_status(xrp_data, indicator)
         readme_content += f"""
-| **{indicator}** | {btc_status} | {eth_status} | {sol_status} | {xrp_status} |"""
+| **{indicator}** | {btc_status} | {eth_status} |"""
 
     readme_content += f"""
 
@@ -434,7 +430,7 @@ def generate_readme_content(all_analysis_data):
 - **🔄 更新頻率**: 每四小時自動更新
 - **⏰ 最後更新**: {taipei_time.strftime('%Y-%m-%d %H:%M:%S')} 台北時間
 - **🌍 UTC 時間**: {utc_now.strftime('%Y-%m-%d %H:%M:%S')} UTC
-- **📈 分析幣種**: BTC, ETH, SOL, XRP
+- **📈 分析幣種**: BTC, ETH
 - **🎯 技術指標**: MA, VWMA, MACD, BOLL, KC, RSI, KDJ, DMI
 
 ---
